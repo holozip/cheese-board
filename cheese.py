@@ -6,10 +6,12 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 
+from milestones import public_counts, report
 
-def github(path):
+
+def github(path, *args):
     return subprocess.check_output(
-        ["gh", "api", "--hostname", "github.com", path], encoding="utf-8"
+        ["gh", "api", "--hostname", "github.com", path, *args], encoding="utf-8"
     )
 
 
@@ -45,6 +47,7 @@ def main():
     badges = visible_badges(github(url))
     print(f"🧀  @{login}  ·  {url}")
     print("Visible badges  " + (", ".join(badges) or "none"))
+    print(report(*public_counts(github, login)))
 
 
 if __name__ == "__main__":
