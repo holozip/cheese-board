@@ -15,3 +15,10 @@ python3 cheese.py
 The command uses `gh api` to identify your account and read the public achievement cards from your profile. Hidden badges stay hidden. If GitHub changes its HTML, the list may become unavailable. No API key goes in the code.
 
 Run `python3 -m unittest` for the offline tests.
+
+## What the counts mean
+
+- **Pull Shark** counts merged public pull requests you opened. Search can take a little time to catch up after a merge.
+- **Starstruck** uses the star count of your most starred public, non-fork repository. Stars on different projects do not add together.
+
+The numbers come from a read-only GraphQL query. Each progress line shows the next estimated milestone above the current count, even if an earlier badge is missing. Only the **Visible badges** line reports what GitHub shows.
